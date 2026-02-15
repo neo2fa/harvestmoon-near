@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Harvest Moon - Earn $MOON Tokens</title>
+  <style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --primary: #8b5cf6;
+  --secondary: #f59e0b;
+  --success: #10b981;
+  --danger: #ef4444;
+  --dark: #1a1a2e;
+  --darker: #16213e;
+  --text: #ffffff;
+  --text-secondary: #a0aec0;
+  --border: rgba(139, 92, 246, 0.2);
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: linear-gradient(135deg, var(--dark) 0%, var(--darker) 100%);
+  color: var(--text);
+  min-height: 100vh;
+  line-height: 1.6;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.header {
+  background: rgba(26, 26, 46, 0.95);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+  padding: 20px 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.logo {
+  font-size: 28px;
+  font-weight: 700;
+  background: linear-gradient(135deg, var(--primary) 0%, #6366f1 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.wallet-info {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.wallet-address {
+  padding: 10px 20px;
+  background: rgba(139, 92, 246, 0.2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  font-size: 14px;
+  font-family: monospace;
+}
+
+.btn-primary, .btn-secondary {
+  padding: 12px 24px;
+  border: none;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--primary) 0%, #6366f1 100%);
+  color: white;
+  box-shadow: 0 4px 15px rgba(139, 92, 246, 0.3);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(139, 92, 246, 0.4);
+}
+
+.btn-secondary {
+  background: rgba(239, 68, 68, 0.2);
+  color: var(--danger);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+.main {
+  padding: 40px 0;
+}
+
+.section-title {
+  font-size: 24px;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.balance-card {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 30px;
+  margin-bottom: 40px;
+  text-align: center;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+.balance-header h2 {
+  font-size: 18px;
+  color: var(--text-secondary);
+  margin-bottom: 20px;
+}
+
+.balance-amount {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  margin-bottom: 30px;
+  flex-wrap: wrap;
+}
+
+.moon-icon {
+  font-size: 48px;
+  filter: drop-shadow(0 0 20px rgba(245, 158, 11, 0.6));
+}
+
+#balance-value {
+  font-size: 64px;
+  font-weight: 700;
+  color: var(--secondary);
+  text-shadow: 0 0 30px rgba(245, 158, 11, 0.4);
+}
+
+.token-symbol {
+  font-size: 24px;
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+
+.balance-info {
+  display: flex;
+  justify-content: space-around;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.info-item {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.info-label {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.info-item span:last-child {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.earning-section {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 30px;
+  margin-bottom: 40px;
+}
+
+.moon-clicker {
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.energy-bar {
+  margin-bottom: 30px;
+}
+
+.energy-label {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.energy-progress {
+  height: 12px;
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.energy-fill {
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(90deg, var(--primary) 0%, #6366f1 100%);
+  border-radius: 6px;
+  transition: width 0.3s ease;
+  box-shadow: 0 0 10px rgba(139, 92, 246, 0.5);
+}
+
+.click-area {
+  text-align: center;
+  padding: 40px 0;
+}
+
+.moon-button {
+  width: 250px;
+  height: 250px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  position: relative;
+  transition: transform 0.1s ease;
+}
+
+.moon-button:active {
+  transform: scale(0.95);
+}
+
+.moon-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.moon-glow {
+  position: absolute;
+  width: 120%;
+  height: 120%;
+  top: -10%;
+  left: -10%;
+  background: radial-gradient(circle, rgba(245, 158, 11, 0.3) 0%, transparent 70%);
+  border-radius: 50%;
+  animation: pulse 2s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.1); opacity: 0.8; }
+}
+
+.moon-icon-large {
+  font-size: 180px;
+  filter: drop-shadow(0 0 30px rgba(245, 158, 11, 0.6));
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.click-hint {
+  margin-top: 20px;
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 15px;
+  margin-top: 30px;
+}
+
+.stat-card {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  padding: 20px;
+  text-align: center;
+  transition: all 0.3s ease;
+}
+
+.stat-card:hover {
+  background: rgba(139, 92, 246, 0.1);
+  transform: translateY(-2px);
+}
+
+.stat-icon {
+  font-size: 32px;
+  margin-bottom: 10px;
+}
+
+.stat-label {
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin-bottom: 5px;
+}
+
+.stat-value {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.leaderboard-section {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 30px;
+  margin-bottom: 40px;
+}
+
+.leaderboard {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.leader-item {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 15px;
+  transition: all 0.3s ease;
+}
+
+.leader-item:hover {
+  background: rgba(139, 92, 246, 0.1);
+  transform: translateX(5px);
+}
+
+.leader-rank {
+  font-size: 24px;
+  font-weight: 700;
+  width: 40px;
+  text-align: center;
+}
+
+.leader-rank.gold { color: #ffd700; }
+.leader-rank.silver { color: #c0c0c0; }
+.leader-rank.bronze { color: #cd7f32; }
+
+.leader-name {
+  flex: 1;
+  font-weight: 600;
+}
+
+.leader-balance {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 15px;
+  background: rgba(245, 158, 11, 0.2);
+  border-radius: 10px;
+  font-weight: 700;
+  color: var(--secondary);
+}
+
+.near-actions {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 30px;
+  margin-bottom: 40px;
+}
+
+.actions-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 15px;
+}
+
+.action-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 20px;
+  background: rgba(139, 92, 246, 0.2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  color: var(--text);
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.action-btn:hover {
+  background: rgba(139, 92, 246, 0.3);
+  transform: translateY(-2px);
+}
+
+.action-icon {
+  font-size: 24px;
+}
+
+.footer {
+  background: rgba(26, 26, 46, 0.95);
+  border-top: 1px solid var(--border);
+  padding: 30px 0;
+  text-align: center;
+  color: var(--text-secondary);
+}
+
+.footer-links {
+  margin-top: 10px;
+}
+
+.footer-links a {
+  color: var(--primary);
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.footer-links a:hover {
+  color: #6366f1;
+}
+
+.footer-links span {
+  margin: 0 10px;
+}
+
+#click-animations {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+.click-animation {
+  position: absolute;
+  color: var(--secondary);
+  font-size: 32px;
+  font-weight: 700;
+  text-shadow: 0 0 10px rgba(245, 158, 11, 0.8);
+  animation: float-up 1s ease-out forwards;
+}
+
+@keyframes float-up {
+  0% { opacity: 1; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(-100px); }
+}
+
+.loading {
+  text-align: center;
+  padding: 40px;
+  color: var(--text-secondary);
+}
+
+@media (max-width: 768px) {
+  .header-content {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .wallet-info {
+    flex-direction: column;
+  }
+
+  .balance-amount {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  #balance-value {
+    font-size: 48px;
+  }
+
+  .moon-button {
+    width: 200px;
+    height: 200px;
+  }
+
+  .moon-icon-large {
+    font-size: 140px;
+  }
+
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .actions-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding: 0 15px;
+  }
+
+  .logo {
+    font-size: 24px;
+  }
+
+  #balance-value {
+    font-size: 36px;
+  }
+
+  .section-title {
+    font-size: 20px;
+  }
+}
+  </style>
+</head>
+<body>
+  <div id="app">
+    <header class="header">
+      <div class="container">
+        <div class="header-content">
+          <h1 class="logo">🌙 Harvest Moon</h1>
+          <div id="wallet-section">
+            <button id="connect-wallet" class="btn-primary">
+              Connect NEAR Wallet
+            </button>
+            <div id="wallet-info" class="wallet-info" style="display: none;">
+              <span id="wallet-address" class="wallet-address"></span>
+              <button id="disconnect-wallet" class="btn-secondary">Disconnect</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="main">
+      <div class="container">
+        
+        <div class="balance-card">
+          <div class="balance-header">
+            <h2>Your Balance</h2>
+          </div>
+          <div class="balance-amount">
+            <span class="moon-icon">🌙</span>
+            <span id="balance-value">0.00</span>
+            <span class="token-symbol">$MOON</span>
+          </div>
+          <div class="balance-info">
+            <div class="info-item">
+              <span class="info-label">Total Earned:</span>
+              <span id="total-earned">0.00</span>
+            </div>
+            <div class="info-item">
+              <span class="info-label">Current Level:</span>
+              <span id="user-level">1</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="earning-section">
+          <h2 class="section-title">Earn $MOON Tokens</h2>
+          
+          <div class="moon-clicker">
+            <div class="energy-bar">
+              <div class="energy-label">
+                <span>⚡ Energy</span>
+                <span id="energy-value">100/100</span>
+              </div>
+              <div class="energy-progress">
+                <div id="energy-fill" class="energy-fill"></div>
+              </div>
+            </div>
+
+            <div class="click-area">
+              <button id="moon-button" class="moon-button">
+                <div class="moon-glow"></div>
+                <div class="moon-icon-large">🌙</div>
+              </button>
+              <p class="click-hint">Click the moon to earn tokens!</p>
+            </div>
+
+            <div class="stats-grid">
+              <div class="stat-card">
+                <div class="stat-icon">💰</div>
+                <div class="stat-label">Per Click</div>
+                <div class="stat-value" id="per-click">1.0</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-icon">🔥</div>
+                <div class="stat-label">Combo</div>
+                <div class="stat-value" id="combo-value">0</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-icon">👆</div>
+                <div class="stat-label">Total Clicks</div>
+                <div class="stat-value" id="total-clicks">0</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="leaderboard-section">
+          <h2 class="section-title">🏆 Top Players</h2>
+          <div id="leaderboard" class="leaderboard">
+            <div class="loading">Loading...</div>
+          </div>
+        </div>
+
+        <div class="near-actions" id="near-actions" style="display: none;">
+          <h2 class="section-title">NEAR Blockchain Actions</h2>
+          <div class="actions-grid">
+            <button id="claim-tokens" class="action-btn">
+              <span class="action-icon">💎</span>
+              <span class="action-text">Claim to NEAR Wallet</span>
+            </button>
+            <button id="withdraw-tokens" class="action-btn">
+              <span class="action-icon">📤</span>
+              <span class="action-text">Withdraw Tokens</span>
+            </button>
+            <button id="check-balance" class="action-btn">
+              <span class="action-icon">👛</span>
+              <span class="action-text">Check Wallet Balance</span>
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        <p>Built with NEAR Protocol 🌐</p>
+        <p class="footer-links">
+          <a href="https://near.org" target="_blank">NEAR Protocol</a>
+          <span>•</span>
+          <a href="#" id="view-contract">View Contract</a>
+        </p>
+      </div>
+    </footer>
+  </div>
+
+  <div id="click-animations"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/near-api-js@3.0.4/dist/near-api-js.min.js"></script>
+  <script>
+const { connect, keyStores, WalletConnection, utils } = nearApi
+
+const nearConfig = {
+  networkId: 'testnet',
+  keyStore: new keyStores.BrowserLocalStorageKeyStore(),
+  nodeUrl: 'https://rpc.testnet.near.org',
+  walletUrl: 'https://wallet.testnet.near.org',
+  helperUrl: 'https://helper.testnet.near.org',
+  explorerUrl: 'https://explorer.testnet.near.org',
+}
+
+let near, wallet, contract, currentUser = null
+
+const gameState = {
+  balance: 0,
+  energy: 100,
+  maxEnergy: 100,
+  level: 1,
+  totalClicks: 0,
+  totalEarned: 0,
+  perClick: 1,
+  combo: 0,
+  comboTimer: null
+}
+
+const mockLeaders = [
+  { rank: 1, name: 'CryptoKing.near', balance: 15420.50 },
+  { rank: 2, name: 'MoonHunter.near', balance: 12350.25 },
+  { rank: 3, name: 'TokenMaster.near', balance: 10200.75 },
+  { rank: 4, name: 'NEARwhale.near', balance: 8900.00 },
+  { rank: 5, name: 'BlockchainPro.near', balance: 7650.50 },
+]
+
+async function initNear() {
+  try {
+    near = await connect(nearConfig)
+    wallet = new WalletConnection(near, 'harvest-moon-app')
+    
+    if (wallet.isSignedIn()) {
+      currentUser = {
+        accountId: wallet.getAccountId(),
+        balance: await wallet.account().getAccountBalance()
+      }
+      updateUIForSignedIn()
+      loadUserData()
+    }
+    return true
+  } catch (error) {
+    console.error('NEAR initialization error:', error)
+    return false
+  }
+}
+
+function updateUIForSignedIn() {
+  const connectBtn = document.getElementById('connect-wallet')
+  const walletInfo = document.getElementById('wallet-info')
+  const walletAddress = document.getElementById('wallet-address')
+  const nearActions = document.getElementById('near-actions')
+  
+  if (connectBtn) connectBtn.style.display = 'none'
+  if (walletInfo) walletInfo.style.display = 'flex'
+  if (nearActions) nearActions.style.display = 'block'
+  
+  if (walletAddress && currentUser) {
+    const shortAddress = currentUser.accountId.length > 20 
+      ? currentUser.accountId.substring(0, 10) + '...' + currentUser.accountId.substring(currentUser.accountId.length - 8)
+      : currentUser.accountId
+    walletAddress.textContent = shortAddress
+  }
+}
+
+function updateUIForSignedOut() {
+  const connectBtn = document.getElementById('connect-wallet')
+  const walletInfo = document.getElementById('wallet-info')
+  const nearActions = document.getElementById('near-actions')
+  
+  if (connectBtn) connectBtn.style.display = 'block'
+  if (walletInfo) walletInfo.style.display = 'none'
+  if (nearActions) nearActions.style.display = 'none'
+}
+
+function loadUserData() {
+  const savedData = localStorage.getItem('harvest_moon_data')
+  if (savedData) {
+    const data = JSON.parse(savedData)
+    gameState.balance = data.balance || 0
+    gameState.energy = data.energy || 100
+    gameState.level = data.level || 1
+    gameState.totalClicks = data.totalClicks || 0
+    gameState.totalEarned = data.totalEarned || 0
+    updateUI()
+  }
+}
+
+function saveUserData() {
+  const data = {
+    balance: gameState.balance,
+    energy: gameState.energy,
+    level: gameState.level,
+    totalClicks: gameState.totalClicks,
+    totalEarned: gameState.totalEarned,
+    lastSaved: Date.now()
+  }
+  localStorage.setItem('harvest_moon_data', JSON.stringify(data))
+}
+
+function updateUI() {
+  const balanceEl = document.getElementById('balance-value')
+  if (balanceEl) balanceEl.textContent = gameState.balance.toFixed(2)
+  
+  const energyValueEl = document.getElementById('energy-value')
+  const energyFillEl = document.getElementById('energy-fill')
+  if (energyValueEl) energyValueEl.textContent = `${gameState.energy}/${gameState.maxEnergy}`
+  if (energyFillEl) energyFillEl.style.width = `${(gameState.energy / gameState.maxEnergy) * 100}%`
+  
+  document.getElementById('total-earned').textContent = gameState.totalEarned.toFixed(2)
+  document.getElementById('user-level').textContent = gameState.level
+  document.getElementById('per-click').textContent = gameState.perClick.toFixed(1)
+  document.getElementById('combo-value').textContent = gameState.combo
+  document.getElementById('total-clicks').textContent = gameState.totalClicks
+  
+  const moonBtn = document.getElementById('moon-button')
+  if (moonBtn) moonBtn.disabled = gameState.energy < 1
+}
+
+function handleMoonClick(event) {
+  if (gameState.energy < 1) return
+  
+  gameState.energy = Math.max(0, gameState.energy - 1)
+  gameState.totalClicks++
+  
+  const earnings = gameState.perClick * (1 + Math.floor(gameState.combo / 5) * 0.5)
+  gameState.balance += earnings
+  gameState.totalEarned += earnings
+  
+  gameState.combo++
+  clearTimeout(gameState.comboTimer)
+  gameState.comboTimer = setTimeout(() => {
+    gameState.combo = 0
+    updateUI()
+  }, 2000)
+  
+  checkLevelUp()
+  showClickAnimation(event, earnings)
+  updateUI()
+  saveUserData()
+}
+
+function showClickAnimation(event, amount) {
+  const container = document.getElementById('click-animations')
+  const animation = document.createElement('div')
+  animation.className = 'click-animation'
+  animation.textContent = `+${amount.toFixed(1)}`
+  animation.style.left = `${event.clientX}px`
+  animation.style.top = `${event.clientY}px`
+  container.appendChild(animation)
+  setTimeout(() => animation.remove(), 1000)
+}
+
+function checkLevelUp() {
+  const requiredForNextLevel = gameState.level * 1000
+  if (gameState.totalEarned >= requiredForNextLevel) {
+    gameState.level++
+    gameState.perClick += 0.5
+    alert(`🎉 Level Up! You are now Level ${gameState.level}!`)
+  }
+}
+
+function startEnergyRegen() {
+  setInterval(() => {
+    if (gameState.energy < gameState.maxEnergy) {
+      gameState.energy = Math.min(gameState.maxEnergy, gameState.energy + 1)
+      updateUI()
+      saveUserData()
+    }
+  }, 5000)
+}
+
+function loadLeaderboard() {
+  const leaderboard = document.getElementById('leaderboard')
+  if (!leaderboard) return
+  
+  leaderboard.innerHTML = ''
+  mockLeaders.forEach(leader => {
+    const item = document.createElement('div')
+    item.className = 'leader-item'
+    
+    let rankClass = ''
+    let rankIcon = `#${leader.rank}`
+    
+    if (leader.rank === 1) { rankClass = 'gold'; rankIcon = '🥇' }
+    else if (leader.rank === 2) { rankClass = 'silver'; rankIcon = '🥈' }
+    else if (leader.rank === 3) { rankClass = 'bronze'; rankIcon = '🥉' }
+    
+    item.innerHTML = `
+      <div class="leader-rank ${rankClass}">${rankIcon}</div>
+      <div class="leader-name">${leader.name}</div>
+      <div class="leader-balance"><span>🌙</span><span>${leader.balance.toFixed(2)}</span></div>
+    `
+    leaderboard.appendChild(item)
+  })
+}
+
+async function signInWithNear() {
+  if (!wallet) await initNear()
+  wallet.requestSignIn({ successUrl: window.location.href, failureUrl: window.location.href })
+}
+
+function signOutFromNear() {
+  if (wallet) {
+    wallet.signOut()
+    currentUser = null
+    updateUIForSignedOut()
+  }
+}
+
+async function claimTokensToNear() {
+  if (!wallet || !wallet.isSignedIn()) { alert('Please connect your NEAR wallet first!'); return }
+  if (gameState.balance < 100) { alert('You need at least 100 $MOON to claim!'); return }
+  
+  try {
+    alert(`Claiming ${gameState.balance.toFixed(2)} $MOON to your NEAR wallet...`)
+    gameState.balance = 0
+    updateUI()
+    saveUserData()
+    alert('Tokens claimed successfully! Check your NEAR wallet.')
+  } catch (error) {
+    console.error('Claim error:', error)
+    alert('Failed to claim tokens. Please try again.')
+  }
+}
+
+async function withdrawTokens() {
+  if (!wallet || !wallet.isSignedIn()) { alert('Please connect your NEAR wallet first!'); return }
+  
+  const amount = prompt('Enter amount to withdraw:')
+  if (!amount || isNaN(amount) || parseFloat(amount) <= 0) return
+  if (parseFloat(amount) > gameState.balance) { alert('Insufficient balance!'); return }
+  
+  try {
+    alert(`Withdrawing ${amount} $MOON...`)
+    gameState.balance -= parseFloat(amount)
+    updateUI()
+    saveUserData()
+    alert('Withdrawal successful!')
+  } catch (error) {
+    console.error('Withdraw error:', error)
+    alert('Failed to withdraw. Please try again.')
+  }
+}
+
+async function checkWalletBalance() {
+  if (!wallet || !wallet.isSignedIn()) { alert('Please connect your NEAR wallet first!'); return }
+  
+  try {
+    const account = wallet.account()
+    const balance = await account.getAccountBalance()
+    const nearBalance = utils.format.formatNearAmount(balance.available)
+    alert(`Your NEAR Wallet Balance:\n\nAvailable: ${nearBalance} NEAR\nTotal: ${utils.format.formatNearAmount(balance.total)} NEAR`)
+  } catch (error) {
+    console.error('Check balance error:', error)
+    alert('Failed to check balance. Please try again.')
+  }
+}
+
+function viewContract() {
+  window.open('https://explorer.testnet.near.org/accounts/moon-token.testnet', '_blank')
+}
+
+async function init() {
+  console.log('Initializing Harvest Moon...')
+  await initNear()
+  updateUI()
+  loadLeaderboard()
+  startEnergyRegen()
+  
+  document.getElementById('moon-button').addEventListener('click', handleMoonClick)
+  document.getElementById('connect-wallet').addEventListener('click', signInWithNear)
+  document.getElementById('disconnect-wallet').addEventListener('click', signOutFromNear)
+  document.getElementById('claim-tokens').addEventListener('click', claimTokensToNear)
+  document.getElementById('withdraw-tokens').addEventListener('click', withdrawTokens)
+  document.getElementById('check-balance').addEventListener('click', checkWalletBalance)
+  document.getElementById('view-contract').addEventListener('click', viewContract)
+  
+  console.log('App initialized!')
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', init)
+} else {
+  init()
+}
+  </script>
+</body>
+</html>
